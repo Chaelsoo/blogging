@@ -36,3 +36,36 @@ document.querySelectorAll('.highlight').forEach(function(block) {
   wrapper.appendChild(block);
 });
 });
+
+/* Shell prompts in plain-text blocks: colour the prompt, dim the output. */
+document.addEventListener('DOMContentLoaded', function() {
+  var LOCAL  = /^(…\/\S+ \S+ ❯ )/;
+  var REMOTE = /^(\*Evil-WinRM\* PS [^>]*> |PS [A-Z]:\\[^>]*> |[\w.-]+@[\w.-]+:[^\s$#]*[$#] |mysql> )/;
+  document.querySelectorAll('code[data-lang="text"]').forEach(function(code) {
+    var lines = code.querySelectorAll('.line > .cl');
+    var hasPrompt = Array.prototype.some.call(lines, function(cl) {
+      return LOCAL.test(cl.textContent) || REMOTE.test(cl.textContent);
+    });
+    if (!hasPrompt) return;
+    var continued = false;
+    lines.forEach(function(cl) {
+      var text = cl.textContent;
+      var m = text.match(LOCAL), kind = 'local';
+      if (!m) { m = text.match(REMOTE); kind = 'remote'; }
+      if (m) {
+        cl.textContent = '';
+        var p = document.createElement('span');
+        p.className = 'prompt prompt-' + kind;
+        p.textContent = m[1];
+        cl.appendChild(p);
+        cl.appendChild(document.createTextNode(text.slice(m[1].length)));
+        cl.classList.add('cmd');
+      } else if (continued) {
+        cl.classList.add('cmd');
+      } else if (text.trim() !== '') {
+        cl.classList.add('out');
+      }
+      continued = (m || continued) && /\\\s*$/.test(text);
+    });
+  });
+});

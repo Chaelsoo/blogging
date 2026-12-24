@@ -524,3 +524,26 @@ html.dark {
 html.dark {
     @include home-dark-mode;
 }
+
+/* Shell prompts in text blocks (see assets/js/code-blocks.js) */
+.highlight .prompt-local  { color: #89b4fa; }
+.highlight .prompt-remote { color: #a6e3a1; }
+.highlight .cl.out        { color: #a6adc8; }
+
+/* Images: centred, with the italic line under an image as a small caption */
+.page-content p:has(> img) {
+    text-align: center;
+}
+
+.page-content p:has(> img) > img {
+    display: block;
+    margin: 0 auto;
+}
+
+.page-content p:has(> img) > em {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.65;
+}

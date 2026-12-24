@@ -7,7 +7,6 @@ draft: false
 ---
 
 ![The challenge card on the CTF platform](/images/writeups/bsides-algiers-2026-metrics/challenge-card.png)
-*1000 points, rated Hard, and one solve by the end of the event.*
 
 Metrics was one of the four machines at BSides Algiers this year, and I ended up
 being the only one to solve it. The CTF had a no-AI rule, so finding the right
@@ -24,8 +23,6 @@ target is `10.10.20.30`.
 ![The full attack chain](/images/writeups/bsides-algiers-2026-metrics/chain.png)
 
 ## Recon
-
-### Ports
 
 A full TCP scan only found three open ports:
 
@@ -134,14 +131,19 @@ came back unknown:
 ```text
 …/machines/metric 10.8.0.6 ❯ onesixtyone 10.10.20.30 -c ~/tools/wordlists/common.txt
 Scanning 1 hosts, 4755 communities
+
 …/machines/metric 10.8.0.6 ❯ onesixtyone 10.10.20.30 -c ~/tools/wordlists/SecLists/Discovery/SNMP/snmp-onesixtyone.txt
 Scanning 1 hosts, 3218 communities
+
 …/machines/metric 10.8.0.6 ❯ snmpwalk -v3 -l noAuthNoPriv -u admin 10.10.20.30
 snmpwalk: Unknown user name
+
 …/machines/metric 10.8.0.6 ❯ snmpwalk -v3 -l noAuthNoPriv -u marcus 10.10.20.30
 snmpwalk: Unknown user name
+
 …/machines/metric 10.8.0.6 ❯ snmpwalk -v3 -l noAuthNoPriv -u romeo 10.10.20.30
 snmpwalk: Unknown user name
+
 …/machines/metric 10.8.0.6 ❯ snmpwalk -v3 -l noAuthNoPriv -u christina 10.10.20.30
 snmpwalk: Unknown user name
 ```
@@ -249,6 +251,7 @@ refused a minute ago now returns actual poller data:
 ```text
 …/machines/metric 10.8.0.6 ❯ dig -x 10.8.0.6 @10.10.20.30 +short
 hq-poller.metrics.htb.
+
 …/machines/metric 10.8.0.6 ❯ curl 'http://metrics-cacti.metrics.htb/remote_agent.php?action=polldata&[...]'
 [{"value":"114","rrd_name":"proc","local_data_id":"1"}]
 ```
@@ -320,8 +323,10 @@ What finally worked was dropping the hashtag, `Th3_M0n1t0r_Guy2024`, for marcus:
 
 ```text
 …/machines/metric 10.8.0.6 ❯ ssh marcus@10.10.20.30
+
 marcus@metrics:~$ id
 uid=1000(marcus) gid=1000(marcus) groups=1000(marcus)
+
 marcus@metrics:~$ cat user.txt
 shellmates{**************}
 ```
@@ -395,6 +400,7 @@ door:
 ```text
 romeo@metrics:~$ id
 uid=1001(romeo) gid=1002(romeo) groups=1002(romeo),1001(devs)
+
 romeo@metrics:~$ sudo -l
 User romeo may run the following commands on metrics:
     (ALL) NOPASSWD: /usr/bin/python3 /opt/monitoring/scripts/get_stats.py
@@ -452,6 +458,7 @@ touch it:
 ```text
 romeo@metrics:~$ python3 -c 'import psutil; print(psutil.__file__)'
 /usr/lib/python3/dist-packages/psutil/__init__.py
+
 romeo@metrics:~$ ls -la /usr/lib/python3/dist-packages/psutil/__init__.py
 -rw-r--r-- 1 root root 89169 Apr  8  2024 /usr/lib/python3/dist-packages/psutil/__init__.py
 ```
@@ -534,6 +541,7 @@ already run as root:
 ```text
 romeo@metrics:~$ cat /tmp/rid
 uid=0(root) gid=0(root) groups=0(root)
+
 romeo@metrics:~$ cat /tmp/flag
 shellmates{**************}
 ```
