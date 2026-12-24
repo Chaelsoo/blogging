@@ -2,7 +2,7 @@
 description: "A Medium Linux box built as a small Kubernetes cluster, where a Kali Forms auth bypass on WordPress gives an admin cookie and a shell in the pod. The pod leaks internal S3 keys, an archived mailbox lets me activate a Gitea account and read the KubeWatch source, a NoSQL login bypass opens its debug console, and the privileged pod mounts the host disk."
 tags: ["kubernetes", "wordpress", "nosql-injection", "container-escape", "linux"]
 title: "BSides-2k26: Ahjin Guild"
-date: 2026-12-24
+date: 2026-12-18
 draft: false
 ---
 

@@ -2,7 +2,7 @@
 description: "A Medium Windows box where a guest-readable SMB share leaks a packet capture holding a Kerberos service ticket. Cracking it gives a domain user that can add itself to Helpdesk and read a gMSA's password, and that gMSA can enroll in an ADCS template open to ESC1, which hands over a certificate for Administrator."
 tags: ["active-directory", "kerberoasting", "gmsa", "adcs", "esc1", "windows"]
 title: "BSides-2k26: Connected Fools"
-date: 2026-12-24
+date: 2026-12-18
 draft: false
 ---
 
