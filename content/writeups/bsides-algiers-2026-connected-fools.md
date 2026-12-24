@@ -244,6 +244,12 @@ SMB  10.10.20.40  445  M04-DC01  krbtgt:502:aad3b435b51404eeaad3b435b51404ee:602
 
 `krbtgt` in hand, the domain is done.
 
+And the flag:
+
+```text
+shellmates{c3rt1f13d_sh4d0w_m0n4rch_rul3s_th3_d0m41n_w1th_3sc13}
+```
+
 ## The intended path: ESC13
 
 certipy flagged ESC13 on the same template, and that was the author's planned
