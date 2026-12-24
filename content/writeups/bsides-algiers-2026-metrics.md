@@ -7,6 +7,7 @@ draft: false
 ---
 
 ![The challenge card on the CTF platform](/images/writeups/bsides-algiers-2026-metrics/challenge-card.png)
+*1000 points, rated Hard.*
 
 Metrics was one of the four machines at BSides Algiers this year, and I ended up
 being the only one to solve it. The CTF had a no-AI rule, so finding the right
