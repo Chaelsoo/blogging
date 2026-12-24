@@ -10,9 +10,13 @@ draft: false
 *1000 points, rated Hard.*
 
 Metrics was one of the four machines at BSides Algiers this year, and I ended up
-being the only one to solve it. The CTF had a no-AI rule, so finding the right
-exploits and CVEs came down to good old dorking, which made it somewhat
-difficult, but definitely enjoyable.
+being the only one to solve it. The CTF had a no-AI rule, so it was just me and
+a search engine, and that made finding the right exploits and CVEs a lot harder
+than it sounds. A search engine doesn't follow what you're thinking. It only
+matches the words you type, so you already need a rough idea of what you're
+looking for before it can help you find it, and working out what to type, on my
+own, was a big part of the challenge. It made the box difficult, but definitely
+enjoyable.
 
 If you just want the gist: a DNS admin panel with default credentials lets me
 edit reverse DNS records, and Cacti uses reverse DNS to decide which machines
@@ -148,6 +152,9 @@ snmpwalk: Unknown user name
 …/machines/metric 10.8.0.6 ❯ snmpwalk -v3 -l noAuthNoPriv -u christina 10.10.20.30
 snmpwalk: Unknown user name
 ```
+
+![The "this is fine" dog sitting in a burning room](/images/writeups/bsides-algiers-2026-metrics/this-is-fine.gif)
+*Me, somewhere around the fourth unknown user name.*
 
 I spent a good while down here trying to find a way into that agent, and got
 nowhere. At some point the challenge author, sleep_well, helped me out and told me the way
