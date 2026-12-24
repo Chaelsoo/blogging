@@ -7,7 +7,7 @@ draft: false
 ---
 
 ![Ahjin Guild challenge card](/images/writeups/bsides-algiers-2026-ahjin-guild/challenge-card.png)
-*731 points, rated Medium. The description leans on the Solo Leveling theme: "solo leveling characters knew about kubernaties."*
+*731 points, rated Medium.*
 
 Ahjin Guild is the longest box of the set and the one I had the most fun with.
 
@@ -229,7 +229,7 @@ Mount `sda1` and the host's root filesystem is mine:
 $ mkdir -p /tmp/h; mount /dev/sda1 /tmp/h; cat /tmp/h/etc/hostname
 ahjin-node1
 $ cat /tmp/h/root/flag.txt
-shellmates{**************}
+shellmates{kumb3rn4t13s_w4s_n3v3r_fun_t0_pl4y_w1th_fr0m_th3_st4rt}
 ```
 
 ![The diagnostics console mounting the host disk](/images/writeups/bsides-algiers-2026-ahjin-guild/breakout-console.png)
