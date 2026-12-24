@@ -524,25 +524,3 @@ html.dark {
 html.dark {
     @include home-dark-mode;
 }
-
-/* Callouts (GitHub-style alerts, see layouts/_default/_markup/render-blockquote.html) */
-html blockquote.callout {
-    margin: 1.5rem 0;
-    padding: 0.8rem 1.1rem;
-    border-left: 3px solid var(--callout-color, #4c8dff);
-    border-radius: 0 0.5rem 0.5rem 0;
-    background: color-mix(in srgb, var(--callout-color, #4c8dff) 8%, transparent);
-    font-style: normal;
-    color: inherit;
-    opacity: 1;
-
-    > p { margin: 0.4rem 0; }
-    > p:first-child { margin-top: 0; }
-    > p:last-child { margin-bottom: 0; }
-}
-
-.callout-note      { --callout-color: #4c8dff; }
-.callout-tip       { --callout-color: #2fb36d; }
-.callout-important { --callout-color: #a371f7; }
-.callout-warning   { --callout-color: #d29922; }
-.callout-caution   { --callout-color: #e5534b; }

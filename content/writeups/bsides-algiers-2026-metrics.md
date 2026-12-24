@@ -74,7 +74,6 @@ dns                     [Status: 302, Size: 0, Words: 1, Lines: 1, Duration: 249
 
 Only one name survived: `dns.metrics.htb`, which redirects to a login page.
 
-> [!NOTE]
 > The `-fw 20` is what makes this readable. When Apache gets a `Host` it doesn't
 > know, it falls back to the default site, and that page is 20 words long.
 > Without the filter, all 5000 guesses look like hits. Filtering out every
@@ -279,7 +278,6 @@ info first:
 
 So I was reading the box's own SNMP agent.
 
-> [!NOTE]
 > SNMP exposes a huge amount of information, and you could spend hours walking
 > interfaces, processes and installed packages. A CTF box usually hides its
 > secret somewhere niche, something you don't see much in the wild, so instead
@@ -308,7 +306,6 @@ each OID is just the name `app_health` in ASCII) that runs
 up, and prints the credentials it used to check: `cacti` /
 `Th3_M0n1t0r_Guy#2024`.
 
-> [!NOTE]
 > HackTricks calls this "SNMP RCE" because with write access to the agent you
 > could add your own extend commands. Through Cacti I could only read, but
 > reading was enough.
@@ -442,7 +439,6 @@ imports `psutil`, and if I can control which `psutil` Python ends up loading, I
 control code that runs as root. That's Python library hijacking, so I went
 through the technique step by step.
 
-> [!NOTE]
 > This [article on Python library hijacking](https://medium.com/@betigetin/linux-privilege-escalation-python-library-hijacking-f5030d50ddcd)
 > helped me a ton here. The idea is that Python looks for a module by going
 > through the directories in `sys.path` in order and loading the first match. If
@@ -507,7 +503,6 @@ files to the folder Python loads packages from, but not touch the existing ones.
 That's where I started looking for something Python would run just because a
 file exists in that folder, and found `.pth` files.
 
-> [!NOTE]
 > This [article on persistence through `.pth` files](https://medium.com/@dfirloading/persistence-through-python-pth-files-695a9a34bba2)
 > is where the technique clicked for me. A `.pth` file in a packages folder
 > normally just lists extra paths for Python to search, but every time the
