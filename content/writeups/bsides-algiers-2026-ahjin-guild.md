@@ -59,7 +59,20 @@ The trick is to call the form processor but point `entryCounter` at
 Set-Cookie: wordpress_logged_in_...=ahjin_admin%7C...; path=/; HttpOnly
 ```
 
-That cookie logs me into `/wp-admin` as `ahjin_admin`, a full administrator.
+> I followed [this writeup on CVE-2026-3584](https://hurayraiit.com/blog/cve-2026-3584-kali-forms-unauthenticated-rce-admin-takeover/)
+> for the PoC.
+
+Here is the same request in Burp:
+
+![The Kali Forms request in Burp and the wp-admin dashboard it unlocks](/images/writeups/bsides-algiers-2026-ahjin-guild/kaliforms-burp.png)
+*On the left, the request to `admin-ajax.php`: the nonce from the homepage and
+`entryCounter=wp_set_auth_cookie`. The response sets `wordpress_sec` and
+`wordpress_logged_in` cookies for `ahjin_admin`, and with them `/wp-admin` opens
+straight on the dashboard (right).*
+
+No password and no account needed, the plugin itself hands me the admin
+session. That cookie logs me into `/wp-admin` as `ahjin_admin`, a full
+administrator.
 
 > WordPress admin is not the goal here, code execution is. An administrator can
 > edit PHP that the server runs, so from admin there are a few roads to a shell:
@@ -131,9 +144,12 @@ and Gitea needs a working email to register.
 
 ## Gitea, through the mail archive
 
-I registered on `git.ahjin.corp` as `hunter_sung@ahjin.corp`. Gitea says it sent a
-confirmation email, and since all mail is archived, the activation link lands right
-in the bucket, under a new `live/` folder that wasn't there before I registered:
+Gitea wants the email confirmed before the account works, and I don't have that
+mailbox. But the email told me everything going through the mail server is
+archived for compliance. So I trigger the activation email myself by creating an
+account on `git.ahjin.corp` with `hunter_sung@ahjin.corp`, then go find its live
+copy in the bucket. It shows up under a new `live/` folder that wasn't there
+before I registered:
 
 ```text
 www-data@wordpress:~$ mc ls garage/mail-archive/live/2026-12-24/
@@ -141,7 +157,14 @@ www-data@wordpress:~$ mc ls garage/mail-archive/live/2026-12-24/
 
 www-data@wordpress:~$ mc cat garage/mail-archive/live/2026-12-24/193700-...eml
 [...]
-http://git.ahjin.corp/user/activate?code=...756e7465725f73756e67
+```
+
+The link in the raw `.eml` isn't usable as-is: the output has some bad
+characters in it that I had to escape first. Cleaned up, the final activation URL
+looks like this:
+
+```text
+http://git.ahjin.corp/user/activate?code=202612180423000180951b6fbef87c03c8e0f595e5813eb760a4e90520636861656c736f6f
 ```
 
 > The emailed link is a GET that just renders the activation page; the account is
@@ -161,14 +184,10 @@ The README says the Node diagnostics console is admin-only, deliberately unlinke
 and that users live in a MongoDB collection. Two things in `app.py` stand out. The
 first is the admin-only route that runs commands:
 
-```python
-@app.route("/cr4zy-d3bug1ng", methods=["GET", "POST"])
-def debug():
-    if session.get("role") != "admin":
-        return render_template("locked.html"), 403
-    [...]
-    p = subprocess.Popen(cmd, shell=True, stdin=subprocess.DEVNULL, [...])
-```
+![The /cr4zy-d3bug1ng route in app.py](/images/writeups/bsides-algiers-2026-ahjin-guild/debug-endpoint.png)
+*The faulty endpoint: whatever comes in the `cmd` form field goes straight to
+`subprocess.Popen` with `shell=True`. The only thing standing in the way is
+`session["role"] == "admin"`.*
 
 The second is how login builds its Mongo query:
 
@@ -215,6 +234,12 @@ started with one fatal setting:
 > host's disk shows up inside the pod as a block device, so I can mount it and read
 > the host's filesystem directly, no kernel exploit needed.
 
+For the escape itself I went straight to the "Bind to Host" part of
+[KubernetesHackDemo](https://github.com/matt-bentley/KubernetesHackDemo#bind-to-host):
+
+![The Bind to Host steps from KubernetesHackDemo](/images/writeups/bsides-algiers-2026-ahjin-guild/bind-to-host.png)
+*Find the host disk, mount it on a folder, and read the host's files from there.*
+
 From the diagnostics console, the host disk is right there:
 
 ```text
@@ -226,14 +251,15 @@ $ cat /proc/partitions
 Mount `sda1` and the host's root filesystem is mine:
 
 ```text
-$ mkdir -p /tmp/h; mount /dev/sda1 /tmp/h; cat /tmp/h/etc/hostname
+$ mkdir /host; mount /dev/sda1 /host/; cat /host/etc/hostname
 ahjin-node1
-$ cat /tmp/h/root/flag.txt
+
+$ cat /host/root/flag.txt
 shellmates{kumb3rn4t13s_w4s_n3v3r_fun_t0_pl4y_w1th_fr0m_th3_st4rt}
 ```
 
 ![The diagnostics console mounting the host disk](/images/writeups/bsides-algiers-2026-ahjin-guild/breakout-console.png)
-*The privileged pod mounts the host disk and reads root's files on ahjin-node1.*
+*The same thing in one line from the console (mounted on `/tmp/h` this time), reading root's files on ahjin-node1.*
 
 > One small snag: `mount -o ro /dev/sda1` is refused, because the host already has
 > it mounted read-write and the kernel won't change that state. Mounting it plain
