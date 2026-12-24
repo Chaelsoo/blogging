@@ -1,0 +1,10 @@
+{{- /* GitHub-style alerts (> [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION]) render as coloured callouts with no label. Plain blockquotes render as usual. */ -}}
+{{- if eq .Type "alert" -}}
+<blockquote class="callout callout-{{ .AlertType }}">
+  {{ .Text | safeHTML }}
+</blockquote>
+{{- else -}}
+<blockquote>
+  {{ .Text | safeHTML }}
+</blockquote>
+{{- end -}}
