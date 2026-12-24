@@ -1,6 +1,6 @@
 ---
 description: "A Hard Linux box where default Poweradmin credentials hand over the reverse DNS zone, and a PTR record pointing at a Cacti poller name bypasses remote_agent.php authorization (CVE-2026-22802). Cacti then walks its own SNMP agent and leaks a reused password, and a .pth file in a group-writable dist-packages turns a sudo Python script into root."
-tags: ["python-library-hijack", "cacti", "CVE"]
+tags: ["python-library-hijack", "cacti", "CVE", "linux"]
 title: "BSides-2k26: Metrics"
 date: 2026-12-17
 draft: false
