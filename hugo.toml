@@ -66,6 +66,7 @@ dateFormat = ""
 rssFeedDescription = "summary"
 
 [Languages.en-gb.params.author]
+name = "chaelsoo"
 avatar = "avatar.jpg"                       # /assets/avatar.jpg
 intro = "kanyo's blog"
 description = "a work in progress"
