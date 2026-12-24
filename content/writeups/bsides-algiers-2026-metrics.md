@@ -157,7 +157,7 @@ snmpwalk: Unknown user name
 *Me, somewhere around the fourth unknown user name.*
 
 I spent a good while down here trying to find a way into that agent, and got
-nowhere. At some point the challenge author, sleep_well, helped me out and told me the way
+nowhere. At some point the challenge author helped me out and told me the way
 forward was simpler than I was imagining. That's when it popped into my head
 that I had never tried default credentials on the Poweradmin login.
 
