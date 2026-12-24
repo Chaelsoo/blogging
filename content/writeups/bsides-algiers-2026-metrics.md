@@ -562,8 +562,3 @@ zone: on their own they looked like separate things to poke at, and I treated
 them that way for a while. Once I found the right CVE, they all fell into place
 at the same time.
 
-The CVE hunt taught me something too. I burned time on RCE, SQLi and LFI bugs
-because they were newer and sounded stronger, but none of them used anything the
-box had set up for me. When the box goes out of its way to hand you a DNS server
-you can edit, the right bug is probably the one that needs it.
-
