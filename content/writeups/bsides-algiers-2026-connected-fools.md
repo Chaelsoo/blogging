@@ -15,6 +15,14 @@ Active Directory box by sleep_well. The same no-AI rule applied as on
 quicker, and the challenge description gives most of it away: "one careless
 capture on the wire and the domain is yours."
 
+## TL;DR
+
+A guest-readable SMB share holds a packet capture with a Kerberos service
+ticket in it, and cracking that ticket gives me Togomori. Togomori can add
+itself to Helpdesk, Helpdesk can read the password of the `gmsa_pki$` gMSA,
+and that gMSA can enroll in a certificate template open to ESC1. A certificate
+for Administrator gets me the Administrator hash, and DCSync finishes the domain.
+
 ![The full chain](/images/writeups/bsides-algiers-2026-connected-fools/chain.png)
 *The whole chain, from the guest share to DCSync.*
 

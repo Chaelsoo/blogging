@@ -15,7 +15,9 @@ matches the words you type. You need a rough idea of what you're looking for
 before it helps, and figuring that out on my own was a big part of this box.
 It made the box hard, but I enjoyed it a lot.
 
-In short: default creds on a DNS panel let me edit reverse DNS, and Cacti
+## TL;DR
+
+Default creds on a DNS panel let me edit reverse DNS, and Cacti
 trusts reverse DNS to decide who its pollers are. Once I'm a poller, I can make
 Cacti walk its own SNMP for me, and that leaks a password. From there it's
 password reuse up to romeo, and root comes from a Python packages folder I
